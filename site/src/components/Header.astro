@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { NAV, BRAND } from '../data/site';
@@ -11,11 +10,8 @@ const path = Astro.url.pathname;
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
   <div class="container-site flex h-16 items-center gap-3">
-    <a href={href('/')} class="flex shrink-0 items-center gap-2.5" aria-label={`${BRAND.full} 首页`}>
-      <Image src={logo} alt="" width={28} height={28} class="size-7" loading="eager" />
-      <span class="text-[15px] font-semibold tracking-tight">
-        {BRAND.name}
-      </span>
+    <a href={href('/')} class="flex shrink-0 items-center gap-3" aria-label={`${BRAND.full} 首页`}>
+      <Logo name={BRAND.name} eager />
     </a>
 
     <nav class="ml-6 hidden items-center gap-1 lg:flex" aria-label="主导航">

@@ -1,0 +1,17 @@
+---
+// 格物标志 + 产品名。窄屏只留图形标，完整字标按明暗切换。
+import { Image } from 'astro:assets';
+import light from '../assets/logo-light.webp';
+import dark from '../assets/logo-dark.webp';
+import mark from '../assets/mark.png';
+
+interface Props { name: string; eager?: boolean; /** 字标在上、产品名在下，用于页脚 */ stacked?: boolean }
+const { name, eager = false, stacked = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<Image src={mark} alt="格物" width={28} height={28} densities={[1, 2, 3]} class="size-7 sm:hidden" loading={loading} />
+<Image src={light} alt="格物 Garwoo" width={144} height={18} densities={[1, 2, 3]} class="hidden h-[18px] w-auto sm:block dark:hidden" loading={loading} />
+<Image src={dark} alt="格物 Garwoo" width={144} height={18} densities={[1, 2, 3]} class="hidden h-[18px] w-auto dark:sm:block" loading={loading} />
+{!stacked && <span class="hidden h-4 w-px bg-line-strong sm:block" aria-hidden="true"></span>}
+<span class="whitespace-nowrap text-[15px] font-semibold tracking-tight">{name}</span>

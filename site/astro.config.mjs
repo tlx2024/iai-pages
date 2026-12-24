@@ -21,7 +21,7 @@ export default defineConfig({
     starlight({
       title: 'IAI智能工厂中枢',
       description: 'IAI智能工厂中枢的个人版指南、私有部署指南与常见问题。',
-      logo: { src: './src/assets/logo.png', alt: 'IAI' },
+      logo: { light: './src/assets/logo-light.webp', dark: './src/assets/logo-dark.webp', alt: '格物 Garwoo' },
       favicon: '/favicon.png',
       defaultLocale: 'root',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },

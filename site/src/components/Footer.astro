@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import Logo from './Logo.astro';
 import { BRAND, FOOTER_GROUPS, CONTACT_EMAIL } from '../data/site';
 import { ENDPOINTS } from '../lib/endpoints';
 import { href } from '../lib/url';
@@ -11,11 +10,10 @@ const year = new Date().getFullYear();
 <footer class="mt-24 border-t border-line bg-panel">
   <div class="container-site grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
     <div class="max-w-xs">
-      <a href={href('/')} class="flex items-center gap-2.5">
-        <Image src={logo} alt="" width={28} height={28} class="size-7" />
-        <span class="font-semibold">{BRAND.full}</span>
+      <a href={href('/')} class="flex items-center gap-3 sm:flex-col sm:items-start">
+        <Logo name={BRAND.full} stacked />
       </a>
-      <p class="mt-3 text-sm leading-6 text-muted">{BRAND.tagline}</p>
+      <p class="mt-3 text-sm leading-6 text-muted">{BRAND.tagline}<br />基于格物框架。</p>
       <p class="mt-3 text-sm text-muted">
         {
           CONTACT_EMAIL ? (
